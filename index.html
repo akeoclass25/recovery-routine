@@ -164,7 +164,7 @@ function viewHome(){
   let n=0;
   const week=ds.map((k,i)=>{const d=new Date(ws);d.setDate(ws.getDate()+i);const key=ymd(d);const c=Object.keys(SLOTS).filter(x=>has(key,x)).length;if(c)n++;
     return '<div class="day"><span>'+k+'</span><span class="st'+(c?" on":"")+(key===s.today?" today":"")+'">'+(c?'<i class="ti ti-leaf" aria-hidden="true"></i>':"")+'</span><span style="font-size:13px">'+(c?c+"번":"")+'</span></div>'}).join("");
-  app.innerHTML='<p class="muted" style="margin:0">'+(t.getMonth()+1)+'월 '+t.getDate()+'일 '+"일월화수목금토"[t.getDay()]+'요일 · '+esc(s.name)+'님</p>'+
+  app.innerHTML='<p class="muted" style="margin:4px 0 0;text-align:center;font-size:21px;font-weight:500">'+(t.getMonth()+1)+'월 '+t.getDate()+'일 '+"일월화수목금토"[t.getDay()]+'요일 · '+esc(s.name)+'님</p>'+
   '<div class="panel" style="margin:10px 0 14px;padding:12px 10px 6px">'+charSvg(120,false)+'<p style="margin:4px 0 6px;text-align:center;font-size:18px;font-weight:500">'+(Object.keys(SLOTS).every(x=>has(s.today,x))?"오늘 운동을 다 하셨어요! 최고예요":"오늘도 저희와 함께 움직여요")+'</p></div>'+
   Object.entries(SLOTS).map(([k,[lab,ic]])=>{const d=has(s.today,k);return '<button class="big'+(d?" done":"")+'" data-s="'+k+'"><i class="ti '+(d?"ti-leaf":ic)+'" aria-hidden="true"></i><span style="flex:1">'+lab+' 운동</span><span style="font-size:17px;font-weight:400">'+(d?"했어요":"하러 가기")+'</span></button>'}).join("")+
   '<div class="panel"><p style="margin:0 0 10px;font-size:19px;font-weight:500"><i class="ti ti-trees" aria-hidden="true" style="color:var(--sub)"></i> 이번 주 나뭇잎 <span style="color:var(--sub)">'+n+'장</span></p><div class="week">'+week+'</div></div>'+
