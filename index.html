@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>회복루틴</title>
-<meta name="claude:search" content="회복루틴은 어르신이 하루 세 번 아침, 점심, 저녁 의자 근력운동을 하고 '했어요' 버튼으로 기록하는 웹앱입니다. 개인 코드로 들어가면 운동 안내를 보고, 운동 후 몸 상태를 고르고, 이번 주 나뭇잎 도장 달력을 확인합니다. 숲속 분위기의 초록색 화면에 큰 글씨와 큰 버튼을 씁니다. 기록은 Supabase 데이터베이스에 저장됩니다.">
+<meta name="claude:search" content="회복루틴은 어르신이 하루 세 번 아침, 점심, 저녁 의자 근력운동을 하고 '했어요' 버튼으로 기록하는 웹앱입니다. 개인 코드로 들어가면 운동 안내를 보고, 운동 후 몸 상태를 고르고, 이번 주 나뭇잎 도장 달력을 확인합니다. 웃으며 의자 운동을 하는 할머니와 할아버지 캐릭터가 함께 나오고, 숲속 분위기의 초록색 화면에 큰 글씨와 큰 버튼을 씁니다. 기록은 Supabase 데이터베이스에 저장됩니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
@@ -57,6 +57,28 @@ const PAINS=["괜찮아요","조금 아파요","많이 아파요"];
 const TESTS=[["A","k7x2m9q4"],["B","p3v8n1w6"],["C","r5t9b2c7"],["D","h4j6d8f1"],["E","m2q7z5y3"],["F","w9e1u4i8"]];
 const ICON={1:"ti-armchair",2:"ti-armchair-2",3:"ti-shoe",4:"ti-wall",5:"ti-armchair-2",6:"ti-walk",7:"ti-armchair-2",8:"ti-armchair",9:"ti-walk",10:"ti-armchair",11:"ti-walk",12:"ti-walk",13:"ti-armchair"};
 const app=document.getElementById("app");
+const SK="#F5D2B0",HR="#E4E2DA",FC="#4A2E1F",CK="#F0997B";
+function face(x,y,g){return '<circle cx="'+x+'" cy="'+(y-3)+'" r="15" fill="'+HR+'"/>'+(g?'<circle cx="'+x+'" cy="'+(y-16)+'" r="6" fill="'+HR+'"/>':'')+'<circle cx="'+x+'" cy="'+(y+1)+'" r="12.5" fill="'+SK+'"/>'+
+ '<path d="M'+(x-7)+' '+y+' q2.5 -3 5 0 M'+(x+2)+' '+y+' q2.5 -3 5 0" stroke="'+FC+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
+ '<path d="M'+(x-4)+' '+(y+5)+' q4 5 8 0" stroke="'+FC+'" stroke-width="1.8" fill="'+CK+'" stroke-linecap="round"/>'+
+ '<circle cx="'+(x-8)+'" cy="'+(y+4)+'" r="2.2" fill="'+CK+'" opacity=".7"/><circle cx="'+(x+8)+'" cy="'+(y+4)+'" r="2.2" fill="'+CK+'" opacity=".7"/>'+
+ (g?'':'<path d="M'+(x-6)+' '+(y+3.5)+' q3 -2 6 0 q3 -2 6 0" stroke="'+HR+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>')}
+function bell(x,y){return '<rect x="'+(x-6)+'" y="'+(y-2)+'" width="12" height="4" rx="2" fill="var(--woodt)"/><rect x="'+(x-8)+'" y="'+(y-5)+'" width="4" height="10" rx="1.5" fill="var(--woodt)"/><rect x="'+(x+4)+'" y="'+(y-5)+'" width="4" height="10" rx="1.5" fill="var(--woodt)"/>'}
+function arm(a,b,c){return '<polyline points="'+a+' '+b+' '+c+'" stroke="'+SK+'" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
+function charSvg(h,cheer){
+ return '<svg viewBox="0 0 240 150" style="display:block;width:100%;max-width:300px;height:'+h+'px;margin:0 auto" role="img" aria-label="웃으며 의자 근력운동을 하는 할머니와 할아버지"><ellipse cx="120" cy="140" rx="110" ry="8" fill="var(--line)" opacity=".45"/>'+
+ '<g fill="var(--trunk)"><rect x="44" y="56" width="7" height="82" rx="3"/><rect x="44" y="96" width="50" height="8" rx="3"/><rect x="86" y="100" width="6" height="38" rx="2"/></g>'+
+ '<path d="M62 102 L66 130" stroke="var(--t2)" stroke-width="10" stroke-linecap="round"/><ellipse cx="68" cy="134" rx="8" ry="4.5" fill="'+FC+'"/>'+
+ '<path d="M76 100 L110 92" stroke="var(--t2)" stroke-width="10" stroke-linecap="round"/><ellipse cx="114" cy="91" rx="4.5" ry="7" fill="'+FC+'"/>'+
+ '<rect x="54" y="66" width="32" height="36" rx="13" fill="var(--moss)"/>'+
+ arm("57,74","46,58","44,42")+arm("83,74","94,58","96,42")+bell(44,40)+bell(96,40)+face(70,50,true)+
+ '<path d="M160 104 L158 134 M178 104 L181 134" stroke="var(--t2)" stroke-width="10" stroke-linecap="round"/><ellipse cx="156" cy="136" rx="9" ry="4.5" fill="'+FC+'"/><ellipse cx="184" cy="136" rx="9" ry="4.5" fill="'+FC+'"/>'+
+ '<rect x="153" y="64" width="34" height="44" rx="13" fill="var(--trunk)"/>'+
+ (cheer?arm("157,72","148,52","146,34")+arm("183,72","192,52","194,34")+bell(146,32)+bell(194,32):arm("157,74","143,90","145,68")+arm("183,74","197,90","195,68")+bell(145,64)+bell(195,64))+
+ face(170,46,false)+
+ '<g stroke="var(--sub)" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M118 40 l6 -6 M122 52 l8 -2"/><path d="M214 44 l8 -4 M212 58 l9 1"/>'+(cheer?'<path d="M24 34 l-7 -5 M22 48 l-8 0"/>':'')+'</g>'+
+ (cheer?'<g fill="var(--woodt)"><path d="M120 14 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1z"/><path d="M28 12 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1z"/></g>':'')+
+ '</svg>'}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const okCode=c=>/^[a-z0-9]{8,32}$/.test(c);
 let st={code:null,status:null,exercises:[],view:"login",slot:null,note:"",err:"",busy:false};
@@ -127,7 +149,7 @@ async function login(code){
   st.busy=false;render();
 }
 function viewLogin(){
-  app.innerHTML='<h1>회복루틴</h1><p class="muted" style="margin:0 0 16px">선생님께 받은 내 코드를 넣어 주세요</p>'+
+  app.innerHTML='<h1>회복루틴</h1>'+charSvg(140,false)+'<p class="muted" style="margin:8px 0 16px">선생님께 받은 내 코드를 넣어 주세요</p>'+
   '<form id="f"><label for="c" class="muted">내 코드</label><input id="c" class="code" autocomplete="off" autocapitalize="off" inputmode="text" value="'+esc(st.lastTry||"")+'"><p class="err" id="e">'+esc(st.err)+'</p>'+
   '<button class="cta" '+(st.busy?"disabled":"")+'>'+(st.busy?"들어가는 중이에요":"들어가기")+'</button></form>'+
   '<div class="panel" style="margin-top:22px"><p class="muted" style="margin:0 0 8px">시험용 가상 어르신 코드</p><div class="tests">'+TESTS.map(t=>'<button data-c="'+t[1]+'">어르신'+t[0]+'</button>').join("")+'</div></div>';
@@ -142,7 +164,8 @@ function viewHome(){
   let n=0;
   const week=ds.map((k,i)=>{const d=new Date(ws);d.setDate(ws.getDate()+i);const key=ymd(d);const c=Object.keys(SLOTS).filter(x=>has(key,x)).length;if(c)n++;
     return '<div class="day"><span>'+k+'</span><span class="st'+(c?" on":"")+(key===s.today?" today":"")+'">'+(c?'<i class="ti ti-leaf" aria-hidden="true"></i>':"")+'</span><span style="font-size:13px">'+(c?c+"번":"")+'</span></div>'}).join("");
-  app.innerHTML='<p class="muted" style="margin:0">'+(t.getMonth()+1)+'월 '+t.getDate()+'일 '+"일월화수목금토"[t.getDay()]+'요일 · '+esc(s.name)+'님</p><div style="height:12px"></div>'+
+  app.innerHTML='<p class="muted" style="margin:0">'+(t.getMonth()+1)+'월 '+t.getDate()+'일 '+"일월화수목금토"[t.getDay()]+'요일 · '+esc(s.name)+'님</p>'+
+  '<div class="panel" style="margin:10px 0 14px;padding:12px 10px 6px">'+charSvg(120,false)+'<p style="margin:4px 0 6px;text-align:center;font-size:18px;font-weight:500">'+(Object.keys(SLOTS).every(x=>has(s.today,x))?"오늘 운동을 다 하셨어요! 최고예요":"오늘도 저희와 함께 움직여요")+'</p></div>'+
   Object.entries(SLOTS).map(([k,[lab,ic]])=>{const d=has(s.today,k);return '<button class="big'+(d?" done":"")+'" data-s="'+k+'"><i class="ti '+(d?"ti-leaf":ic)+'" aria-hidden="true"></i><span style="flex:1">'+lab+' 운동</span><span style="font-size:17px;font-weight:400">'+(d?"했어요":"하러 가기")+'</span></button>'}).join("")+
   '<div class="panel"><p style="margin:0 0 10px;font-size:19px;font-weight:500"><i class="ti ti-trees" aria-hidden="true" style="color:var(--sub)"></i> 이번 주 나뭇잎 <span style="color:var(--sub)">'+n+'장</span></p><div class="week">'+week+'</div></div>'+
   (st.note?'<p class="note">'+esc(st.note)+'</p>':"")+
@@ -168,7 +191,7 @@ function viewEx(){
   };
 }
 function viewPain(){
-  app.innerHTML='<div style="text-align:center;padding:10px 0"><div style="width:80px;height:80px;margin:0 auto 12px;border-radius:50%;background:var(--moss);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:44px"><i class="ti ti-plant-2" aria-hidden="true"></i></div><h1>나뭇잎 하나가 자랐어요</h1><p class="muted" style="margin:0 0 12px;font-size:18px">운동하고 나서 몸은 어떠세요?</p></div>'+
+  app.innerHTML='<div style="text-align:center;padding:10px 0">'+charSvg(160,true)+'<h1 style="margin-top:8px">나뭇잎 하나가 자랐어요</h1><p class="muted" style="margin:0 0 12px;font-size:18px">운동하고 나서 몸은 어떠세요?</p></div>'+
   PAINS.map(p=>'<button class="sub" data-p="'+p+'" style="font-size:21px;padding:16px">'+p+'</button>').join("")+
   '<button class="ghost" data-p="">건너뛰기</button><p class="err">'+esc(st.err)+'</p>';
   app.querySelectorAll("[data-p]").forEach(b=>b.onclick=async()=>{
