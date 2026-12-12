@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회복루틴</title>
+<meta name="claude:search" content="회복루틴은 어르신이 하루 세 번 아침, 점심, 저녁 의자 근력운동을 하고 '했어요' 버튼으로 기록하는 웹앱입니다. 개인 코드로 들어가면 운동 안내를 보고, 운동 후 몸 상태를 고르고, 이번 주 나뭇잎 도장 달력을 확인합니다. 숲속 분위기의 초록색 화면에 큰 글씨와 큰 버튼을 씁니다. 기록은 Supabase 데이터베이스에 저장됩니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EAF3DE,#173404);--card:light-dark(#FFFFFF,#27500A);--ink:light-dark(#173404,#EAF3DE);--sub:light-dark(#3B6D11,#C0DD97);--line:light-dark(#97C459,#639922);--moss:light-dark(#3B6D11,#97C459);--on:light-dark(#EAF3DE,#173404);--wood:light-dark(#FAEEDA,#412402);--woodt:light-dark(#633806,#FAC775);--t1:light-dark(#639922,#3B6D11);--t2:light-dark(#3B6D11,#639922);--trunk:light-dark(#854F0B,#BA7517);--err:light-dark(#A32D2D,#F09595)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--woodt);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:460px;margin:0 auto;padding:0 18px 40px}
+.forest{display:block;width:100%;height:auto}
+.big{width:100%;display:flex;align-items:center;gap:14px;padding:18px 16px;margin:0 0 12px;border-radius:16px;font-size:22px;font-weight:500;text-align:left;border:2px solid var(--line);background:var(--card)}
+.big.done{background:var(--moss);border-color:var(--moss);color:var(--on)}
+.big i{font-size:32px}
+.cta{width:100%;padding:18px;border-radius:16px;font-size:22px;font-weight:700;background:var(--moss);color:var(--on);border:none;margin-top:8px}
+.sub{width:100%;padding:14px;border-radius:14px;font-size:20px;margin-top:10px;background:var(--card);border:2px solid var(--line)}
+.ghost{background:none;border:none;color:var(--sub);font-size:17px;width:100%;margin-top:8px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.day{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;color:var(--sub)}
+.st{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);font-size:22px}
+.st.on{border:none;background:var(--moss);color:var(--on)}
+.st.today{outline:2px solid var(--woodt);outline-offset:2px}
+.panel{background:var(--card);border-radius:16px;padding:16px 14px;margin-top:8px}
+.ex{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
+.pic{height:92px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--sub);margin-bottom:10px}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--wood);color:var(--woodt);font-size:17px}
+.muted{color:var(--sub);font-size:16px}
+input.code{width:100%;font-size:24px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);letter-spacing:2px;text-align:center}
+.err{color:var(--err);font-size:16px;margin:8px 0 0;min-height:1em}
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tests button{font-size:15px;padding:8px;border-radius:12px;border:1.5px dashed var(--line);background:none}
+h1{font-size:28px;line-height:1.2;margin:4px 0 6px;font-weight:700}
+</style>
+<svg class="forest" viewBox="0 0 460 84" aria-hidden="true"><g fill="var(--t1)"><polygon points="20,84 50,14 80,84"/><polygon points="130,84 166,4 202,84"/><polygon points="300,84 330,20 360,84"/><polygon points="398,84 430,8 462,84"/></g><g fill="var(--t2)"><polygon points="70,84 104,26 138,84"/><polygon points="226,84 256,30 286,84"/><polygon points="350,84 376,34 402,84"/></g><g fill="var(--trunk)"><rect x="47" y="74" width="7" height="10"/><rect x="163" y="74" width="7" height="10"/><rect x="327" y="74" width="7" height="10"/></g></svg>
+<main class="wrap" id="app" aria-live="polite"><p class="muted">불러오는 중이에요</p></main>
+<script>
+{
+const PROJECT="ejxidvwfypxbzdudwact";
+const URL_="https://ejxidvwfypxbzdudwact.supabase.co";
+const KEY="sb_publishable_96qr3Rx35dZW75HDOCFOgA_T7YWHEry";
+const SLOTS={morning:["아침","ti-sunrise"],lunch:["점심","ti-sun"],evening:["저녁","ti-moon"]};
+const PAINS=["괜찮아요","조금 아파요","많이 아파요"];
+const TESTS=[["A","k7x2m9q4"],["B","p3v8n1w6"],["C","r5t9b2c7"],["D","h4j6d8f1"],["E","m2q7z5y3"],["F","w9e1u4i8"]];
+const ICON={1:"ti-armchair",2:"ti-armchair-2",3:"ti-shoe",4:"ti-wall",5:"ti-armchair-2",6:"ti-walk",7:"ti-armchair-2",8:"ti-armchair",9:"ti-walk",10:"ti-armchair",11:"ti-walk",12:"ti-walk",13:"ti-armchair"};
+const app=document.getElementById("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okCode=c=>/^[a-z0-9]{8,32}$/.test(c);
+let st={code:null,status:null,exercises:[],view:"login",slot:null,note:"",err:"",busy:false};
+let mcp=null,mode=null;
+
+async function transport(){
+  if(mode) return mode;
+  if(window.claude&&window.claude.use){
+    try{mcp=await window.claude.use("mcp")}catch(e){mcp=null}
+    if(mcp){mode="mcp";return mode}
+  }
+  mode="rest";return mode;
+}
+function parseSql(p){
+  if(p&&typeof p==="object"&&!Array.isArray(p)) p=p.result??p.content??p;
+  if(Array.isArray(p)) return p;
+  const t=String(p);const m=t.match(/<\/untrusted-data-([\w-]+)>/);
+  if(!m) return JSON.parse(t);
+  const open="<untrusted-data-"+m[1]+">",end=t.indexOf(m[0]),start=t.lastIndexOf(open,end);
+  return JSON.parse(t.slice(start+open.length,end).trim());
+}
+async function sql(q){
+  const r=await mcp.callTool("Supabase","execute_sql",{project_id:PROJECT,query:q});
+  return parseSql(r&&r.payload!==undefined?r.payload:r);
+}
+async function rpc(fn,args){
+  if(await transport()==="mcp"){
+    const a=Object.values(args).map(v=>v===null?"null":"'"+String(v).replace(/'/g,"''")+"'").join(",");
+    const rows=await sql("select public."+fn+"("+a+") as r");
+    return rows[0]?rows[0].r:null;
+  }
+  const res=await fetch(URL_+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});
+  if(!res.ok) throw new Error("rpc "+res.status);
+  return res.json();
+}
+async function loadExercises(){
+  if(await transport()==="mcp") return sql("select id,time_slot,title,description,level,sort_order from public.exercises order by level,time_slot,sort_order");
+  const res=await fetch(URL_+"/rest/v1/exercises?select=id,time_slot,title,description,level,sort_order&order=sort_order",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+  if(!res.ok) throw new Error("ex "+res.status);
+  return res.json();
+}
+function errMsg(e){
+  const c=(e&&e.code)||"";
+  if(mode==="rest"&&window.claude) return "Supabase 연결을 쓸 수 없어요. 이 페이지를 claude.ai에서 열었는지 확인해 주세요 (no_mcp)";
+  if(c==="approval_required"||c==="not_in_manifest"||c==="consent_required") return "Supabase 사용 허락이 필요해요. 버튼을 다시 누르고, 뜨는 창에서 허락을 눌러 주세요 ("+c+")";
+  if(c==="server_not_connected"||c==="selection_required") return "Supabase가 연결되어 있지 않아요. claude.ai 설정 → 커넥터에서 Supabase를 확인해 주세요 ("+c+")";
+  if(c==="needs_reauth") return "Supabase에 다시 로그인해야 해요. claude.ai 설정 → 커넥터에서 다시 연결해 주세요 (needs_reauth)";
+  if(c==="server_unavailable"||(e&&e.retryable)) return "Supabase가 잠시 응답하지 않아요. 조금 뒤 다시 눌러 주세요 ("+c+")";
+  if(c==="tool_error") return "데이터베이스가 요청을 거절했어요 (tool_error: "+String(e.message||"").slice(0,80)+")";
+  return "연결이 안 돼요. 잠시 뒤 다시 눌러 주세요 ("+(c||String(e&&e.message||e).slice(0,80))+")";
+}
+function remember(c){try{c?localStorage.setItem("rr_code",c):localStorage.removeItem("rr_code")}catch(e){}}
+function recalled(){try{return localStorage.getItem("rr_code")}catch(e){return null}}
+function has(d,s){return (st.status.logs||[]).some(l=>l.log_date===d&&l.time_slot===s)}
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function pd(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+
+async function login(code){
+  code=(code||"").trim().toLowerCase();
+  if(!okCode(code)){st.err="코드는 영어 소문자와 숫자 8자리 이상이에요";return render()}
+  st.busy=true;st.err="";render();
+  try{
+    const [s,ex]=await Promise.all([rpc("rr_status",{p_code:code}),st.exercises.length?st.exercises:loadExercises()]);
+    st.exercises=ex;
+    if(!s){st.err="코드를 찾을 수 없어요. 다시 확인해 주세요";remember(null)}
+    else{st.code=code;st.status=s;st.view="home";remember(code)}
+  }catch(e){st.err=errMsg(e)}
+  st.busy=false;render();
+}
+function viewLogin(){
+  app.innerHTML='<h1>회복루틴</h1><p class="muted" style="margin:0 0 16px">선생님께 받은 내 코드를 넣어 주세요</p>'+
+  '<form id="f"><label for="c" class="muted">내 코드</label><input id="c" class="code" autocomplete="off" autocapitalize="off" inputmode="text" value="'+esc(st.lastTry||"")+'"><p class="err" id="e">'+esc(st.err)+'</p>'+
+  '<button class="cta" '+(st.busy?"disabled":"")+'>'+(st.busy?"들어가는 중이에요":"들어가기")+'</button></form>'+
+  '<div class="panel" style="margin-top:22px"><p class="muted" style="margin:0 0 8px">시험용 가상 어르신 코드</p><div class="tests">'+TESTS.map(t=>'<button data-c="'+t[1]+'">어르신'+t[0]+'</button>').join("")+'</div></div>';
+  const inp=document.getElementById("c");
+  inp.oninput=()=>{document.getElementById("e").textContent="";st.err=""};
+  document.getElementById("f").onsubmit=e=>{e.preventDefault();st.lastTry=inp.value;login(inp.value)};
+  app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{st.lastTry=b.dataset.c;login(b.dataset.c)});
+}
+function viewHome(){
+  const s=st.status,t=pd(s.today),ws=pd(s.week_start);
+  const ds=["월","화","수","목","금","토","일"];
+  let n=0;
+  const week=ds.map((k,i)=>{const d=new Date(ws);d.setDate(ws.getDate()+i);const key=ymd(d);const c=Object.keys(SLOTS).filter(x=>has(key,x)).length;if(c)n++;
+    return '<div class="day"><span>'+k+'</span><span class="st'+(c?" on":"")+(key===s.today?" today":"")+'">'+(c?'<i class="ti ti-leaf" aria-hidden="true"></i>':"")+'</span><span style="font-size:13px">'+(c?c+"번":"")+'</span></div>'}).join("");
+  app.innerHTML='<p class="muted" style="margin:0">'+(t.getMonth()+1)+'월 '+t.getDate()+'일 '+"일월화수목금토"[t.getDay()]+'요일 · '+esc(s.name)+'님</p><div style="height:12px"></div>'+
+  Object.entries(SLOTS).map(([k,[lab,ic]])=>{const d=has(s.today,k);return '<button class="big'+(d?" done":"")+'" data-s="'+k+'"><i class="ti '+(d?"ti-leaf":ic)+'" aria-hidden="true"></i><span style="flex:1">'+lab+' 운동</span><span style="font-size:17px;font-weight:400">'+(d?"했어요":"하러 가기")+'</span></button>'}).join("")+
+  '<div class="panel"><p style="margin:0 0 10px;font-size:19px;font-weight:500"><i class="ti ti-trees" aria-hidden="true" style="color:var(--sub)"></i> 이번 주 나뭇잎 <span style="color:var(--sub)">'+n+'장</span></p><div class="week">'+week+'</div></div>'+
+  (st.note?'<p class="note">'+esc(st.note)+'</p>':"")+
+  '<button class="ghost" id="out">다른 코드로 들어가기</button>';
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{st.slot=b.dataset.s;st.view="ex";st.note="";render();scrollTo(0,0)});
+  document.getElementById("out").onclick=()=>{remember(null);st={...st,code:null,status:null,view:"login",note:"",err:"",lastTry:""};render()};
+}
+function viewEx(){
+  const s=st.status,lv=s.level,[lab]=SLOTS[st.slot],done=has(s.today,st.slot);
+  const list=st.exercises.filter(e=>e.time_slot===st.slot&&e.level===lv).sort((a,b)=>a.sort_order-b.sort_order);
+  app.innerHTML='<button class="sub" id="back" style="width:auto;margin:0 0 12px;padding:8px 14px;font-size:17px"><i class="ti ti-arrow-left" aria-hidden="true"></i> 처음으로</button>'+
+  '<h1>'+lab+' 운동 <span class="muted" style="font-weight:400">'+lv+'단계 · 약 5분</span></h1>'+
+  list.map((e,i)=>'<div class="ex"><div class="pic"><i class="ti '+(ICON[e.id]||"ti-armchair")+'" aria-hidden="true"></i></div><p style="margin:0;font-size:20px;font-weight:500">'+(i+1)+". "+esc(e.title)+'</p><p style="margin:4px 0 0">'+esc(e.description)+'</p></div>').join("")+
+  '<p class="note" style="margin-top:0">아프면 바로 멈추고 쉬세요.</p>'+
+  (done?'<p style="text-align:center;font-size:20px;color:var(--sub);font-weight:500"><i class="ti ti-leaf" aria-hidden="true"></i> 오늘 '+lab+' 운동은 이미 했어요</p>':'<button class="cta" id="did" '+(st.busy?"disabled":"")+'><i class="ti ti-check" aria-hidden="true"></i> '+(st.busy?"저장하는 중이에요":"했어요")+'</button><p class="err">'+esc(st.err)+'</p>');
+  document.getElementById("back").onclick=()=>{st.view="home";st.err="";render()};
+  const did=document.getElementById("did");
+  if(did) did.onclick=async()=>{
+    if(st.busy)return;st.busy=true;st.err="";render();
+    try{const r=await rpc("rr_log_exercise",{p_code:st.code,p_slot:st.slot});if(r){st.status=r;st.view="pain"}else{st.err="코드가 바뀌었어요. 다시 들어가 주세요"}}
+    catch(e){st.err="저장이 안 됐어요. "+errMsg(e)}
+    st.busy=false;render();
+  };
+}
+function viewPain(){
+  app.innerHTML='<div style="text-align:center;padding:10px 0"><div style="width:80px;height:80px;margin:0 auto 12px;border-radius:50%;background:var(--moss);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:44px"><i class="ti ti-plant-2" aria-hidden="true"></i></div><h1>나뭇잎 하나가 자랐어요</h1><p class="muted" style="margin:0 0 12px;font-size:18px">운동하고 나서 몸은 어떠세요?</p></div>'+
+  PAINS.map(p=>'<button class="sub" data-p="'+p+'" style="font-size:21px;padding:16px">'+p+'</button>').join("")+
+  '<button class="ghost" data-p="">건너뛰기</button><p class="err">'+esc(st.err)+'</p>';
+  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=async()=>{
+    if(st.busy)return;const p=b.dataset.p;
+    if(p){st.busy=true;try{const r=await rpc("rr_set_pain",{p_code:st.code,p_slot:st.slot,p_pain:p});if(r)st.status=r}catch(e){st.busy=false;st.err="저장이 안 됐어요. "+errMsg(e);return render()}st.busy=false}
+    st.note=p==="많이 아파요"?"오늘은 푹 쉬세요. 계속 아프면 병원에 가 보세요.":p==="조금 아파요"?"다음 운동은 천천히, 횟수를 줄여서 해 보세요.":"";
+    st.err="";st.view="home";render();
+  });
+}
+function render(){({login:viewLogin,home:viewHome,ex:viewEx,pain:viewPain})[st.view]()}
+let linked=null;
+try{linked=(new URLSearchParams(location.search).get("code")||"").trim().toLowerCase()}catch(e){}
+const saved=linked&&okCode(linked)?linked:recalled();
+if(saved&&okCode(saved)){st.lastTry=saved;render();login(saved)}else render();
+}
+</script>
+</body>
+</html>

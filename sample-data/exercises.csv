@@ -1,0 +1,14 @@
+id,time_slot,title,description,image_url,video_url,level,sort_order
+1,morning,의자에서 일어서기,의자 앞쪽에 앉아 팔을 가슴에 모으고 천천히 일어섰다 앉아요. 10번 해요.,https://example.com/images/chair_stand.png,https://example.com/videos/chair_stand.mp4,1,1
+2,morning,앉아서 다리 펴기,의자에 앉아 한쪽 다리를 앞으로 쭉 펴고 3초 버텨요. 양쪽 10번씩 해요.,https://example.com/images/leg_extension.png,https://example.com/videos/leg_extension.mp4,1,2
+3,morning,발뒤꿈치 들기,의자 등받이를 잡고 서서 발뒤꿈치를 천천히 들었다 내려요. 15번 해요.,https://example.com/images/calf_raise.png,https://example.com/videos/calf_raise.mp4,1,3
+4,lunch,벽 짚고 팔굽혀펴기,벽에서 한 걸음 떨어져 벽을 짚고 팔을 굽혔다 펴요. 10번 해요.,https://example.com/images/wall_pushup.png,https://example.com/videos/wall_pushup.mp4,1,1
+5,lunch,앉아서 무릎 들기,의자에 앉아 무릎을 가슴 쪽으로 번갈아 들어 올려요. 양쪽 10번씩 해요.,https://example.com/images/seated_march.png,https://example.com/videos/seated_march.mp4,1,2
+6,evening,옆으로 다리 들기,의자 등받이를 잡고 서서 다리를 옆으로 천천히 들었다 내려요. 양쪽 10번씩 해요.,https://example.com/images/side_leg_raise.png,https://example.com/videos/side_leg_raise.mp4,1,1
+7,evening,앉아서 허리 펴기,의자에 앉아 양손을 무릎에 두고 허리를 곧게 펴고 5초 버텨요. 5번 해요.,https://example.com/images/seated_back.png,https://example.com/videos/seated_back.mp4,1,2
+8,morning,손 안 짚고 일어서기,팔짱을 낀 채 손을 쓰지 않고 일어섰다 앉아요. 12번 해요.,https://example.com/images/chair_stand_2.png,https://example.com/videos/chair_stand_2.mp4,2,1
+9,morning,한 발 서기,의자 등받이를 가볍게 잡고 한 발로 10초 서 있어요. 양쪽 3번씩 해요.,https://example.com/images/single_leg.png,https://example.com/videos/single_leg.mp4,2,2
+10,lunch,의자 짚고 팔굽혀펴기,튼튼한 탁자나 의자를 짚고 팔을 굽혔다 펴요. 10번 해요.,https://example.com/images/incline_pushup.png,https://example.com/videos/incline_pushup.mp4,2,1
+11,lunch,제자리 걷기,의자 옆에 서서 무릎을 높이 들며 1분 동안 제자리 걸어요.,https://example.com/images/march.png,https://example.com/videos/march.mp4,2,2
+12,evening,뒤로 다리 들기,의자 등받이를 잡고 서서 다리를 뒤로 천천히 들었다 내려요. 양쪽 10번씩 해요.,https://example.com/images/back_leg_raise.png,https://example.com/videos/back_leg_raise.mp4,2,1
+13,evening,앉았다 반쯤 일어서기,의자에서 반쯤 일어난 자세로 3초 버티고 앉아요. 8번 해요.,https://example.com/images/half_squat.png,https://example.com/videos/half_squat.mp4,2,2
